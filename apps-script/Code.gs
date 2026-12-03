@@ -56,7 +56,9 @@ function doPost(e) {
   if (SEND_CONFIRMATION) {
     var body = role === 'instructor'
       ? 'Hi ' + p.first_name + ',\n\nThank you for nominating ' + joinNames_(students) + ' for ' + EVENT_LINE + '. ' +
-        'Your nomination has been received. We will follow up with the start time and event-day details once the schedule is final.\n\n' + SIGNATURE
+        'Your nomination has been received, and a Great Clips representative will reach out to confirm your ' +
+        (students.length > 1 ? 'nominations' : 'nomination') + '. ' +
+        'We will also share the start time and event-day details once the schedule is final.\n\n' + SIGNATURE
       : 'Hi ' + p.first_name + ',\n\nThanks for your interest in ' + EVENT_LINE + '! ' +
         'Please note: this interest form is not an entry. All competitors must be nominated by their cosmetology school instructor, ' +
         'so be sure to let your instructor know you want to compete.\n\n' + SIGNATURE;
