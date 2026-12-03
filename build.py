@@ -139,7 +139,7 @@ def stats_band():
 </div></section>'''
 
 
-def cta_band(h='Ready to show what you can do?', p='Students: let us know you’re interested. Instructors: sign up to receive the nomination form — all competitors are nominated by their cosmetology school instructors.'):
+def cta_band(h='Ready to show what you can do?', p='Instructors: nominate up to two students from your program. Students: let us know you’re interested — all competitors are nominated by their cosmetology school instructors.'):
     return f'''<section class="cta-band">{TRI}<div class="wrap" style="position:relative;z-index:1">
   <h2>{h}</h2><p>{p}</p>
   <div class="btn-row"><a class="btn btn-lime" href="signup.html">Sign up for 2027</a><a class="btn btn-ghost" href="event.html">Event details</a></div>
@@ -155,7 +155,7 @@ def save_the_date():
     <h2>{e(EV["headline_date"])}</h2>
     <p style="font-size:1.15rem;margin-bottom:4px"><b>{e(EV["venue"])}</b></p>
     <p><a href="{e(EV["maps_url"])}" target="_blank" rel="noopener">{e(EV["venue_detail"])}</a></p>
-    <p>Instructors: start thinking about who you’ll nominate. Students: tell your instructor you want in — all nominations come from instructors. Start time and nomination details are coming soon.</p>
+    <p>Instructors: nominations are open — nominate up to two students from your program. Students: tell your instructor you want in — all nominations come from instructors. The start time and nomination deadline are coming soon.</p>
     <div class="btn-row"><a class="btn btn-jade" href="{EV["ics"]}" download>Add to calendar</a><a class="btn btn-outline" href="assets/ctc-2027-flyer.pdf" download>Download the flyer</a></div>
   </div>
 </div></section>'''
@@ -175,7 +175,7 @@ def build_home():
   <p class="lede">Cosmetology students from across Northeast Ohio go shears-to-shears for professional tool packages and tuition money — with every winner’s school taking home a matching gift. Hosted by the Great Clips franchisees of {REGION}.</p>
   <div class="facts"><span>{e(EV["headline_date"])}</span><span>{e(EV["venue"])}, Rocky River</span><span>{money(PRIZE_TOP)} top prize</span><span>Free to compete</span></div>
   {cd}
-  <div class="btn-row"><a class="btn btn-lime" href="signup.html">Join the 2027 interest list</a><a class="btn btn-ghost" href="event.html">See event details</a></div>
+  <div class="btn-row"><a class="btn btn-lime" href="signup.html">Nominate or sign up</a><a class="btn btn-ghost" href="event.html">See event details</a></div>
 </div></section>
 
 {save_the_date()}
@@ -203,7 +203,7 @@ def build_home():
   <div class="section-head"><span class="eyebrow" style="color:var(--jade)">Get involved</span><h2>There’s a spot for everyone.</h2></div>
   <div class="grid g3">
     <div class="card">{icon("shears")}<h3>Students</h3><p>Currently enrolled in a Northeast Ohio cosmetology program? Submit your interest, then ask your instructor to nominate you — only instructors can enter students.</p><a href="signup.html?role=student">Submit student interest →</a></div>
-    <div class="card">{icon("trophy")}<h3>Instructors &amp; schools</h3><p>All competitors are nominated by their instructors. Sign up to receive the nomination form, then put your program on the board. Every winning school receives a matching gift.</p><a href="signup.html?role=instructor">Sign up your program →</a></div>
+    <div class="card">{icon("trophy")}<h3>Instructors &amp; schools</h3><p>All competitors are nominated by their instructors. Nominate up to two students and put your program on the board. Every winning school receives a matching gift.</p><a href="signup.html?role=instructor">Nominate your students →</a></div>
     <div class="card">{icon("party")}<h3>Family &amp; fans</h3><p>Come cheer! Create the Cut is a high-energy afternoon and spectators are welcome — no sign-up needed. Light refreshments are provided, plus trivia and giveaways for the crowd.</p><a href="event.html">See event details →</a></div>
   </div>
 </div></section>
@@ -238,7 +238,7 @@ def build_home():
 def build_event():
     body = f'''
 <section class="page-hero">{TRI}<div class="wrap"><span class="eyebrow">Create the Cut 2027</span><h1>Event details</h1>
-<p>Save the date: <b>{e(EV["headline_date"])}</b> at the {e(EV["venue"])} in Rocky River. Everything competitors, instructors and spectators need to know — <a href="signup.html" style="color:var(--lime)">join the list</a> for nomination details. <a href="assets/ctc-2027-flyer.pdf" style="color:var(--lime)" download>Download the printable flyer</a>.</p></div></section>
+<p>Save the date: <b>{e(EV["headline_date"])}</b> at the {e(EV["venue"])} in Rocky River. Everything competitors, instructors and spectators need to know — <a href="signup.html" style="color:var(--lime)">sign up</a> to nominate students or join the interest list. <a href="assets/ctc-2027-flyer.pdf" style="color:var(--lime)" download>Download the printable flyer</a>.</p></div></section>
 
 <section><div class="wrap">
   <div class="glance">
@@ -258,8 +258,8 @@ def build_event():
     <p>Competitors work on mannequins through two timed rounds of about 40 minutes each — <b>Round 1: a shear cut and style</b>, then <b>Round 2: a fade of the competitor’s choice</b>. Judges score each round as soon as the clock stops.</p>
     <p>The highest combined scores take 1st, 2nd and 3rd place, and winners are announced and presented with their checks at the end of the afternoon.</p>
     <div class="steps" style="margin-top:26px">
-      <div class="step"><h3>Students submit interest</h3><p>Students let us know they’re interested on this site — this is not an entry. Instructors sign up to receive the nomination form.</p></div>
-      <div class="step"><h3>Instructors nominate</h3><p><b>All competitors must be nominated by their cosmetology school instructor</b> — students can’t enter themselves. Each program may nominate up to two students.</p></div>
+      <div class="step"><h3>Students submit interest</h3><p>Students let us know they’re interested on this site — this is not an entry.</p></div>
+      <div class="step"><h3>Instructors nominate</h3><p><b>All competitors must be nominated by their cosmetology school instructor</b> — students can’t enter themselves. Each program may nominate up to two students using the <a href="signup.html?role=instructor">nomination form</a>.</p></div>
       <div class="step"><h3>Confirm &amp; sign the release</h3><p>Nominees complete the Affidavit of Eligibility &amp; Release (parent/guardian signs if under 18).</p></div>
       <div class="step"><h3>Compete on event day</h3><p>Check in, set up your station and cut against the clock — two rounds, about 40 minutes each.</p></div>
       <div class="step"><h3>Awards</h3><p>Top three win professional tools or tuition money — plus matching gifts for their schools.</p></div>
@@ -440,13 +440,13 @@ FAQ = [
     ('About the event', [
         ('What is Create the Cut?', 'A haircutting competition for Northeast Ohio cosmetology students. Instructor-nominated students compete through two timed rounds on mannequins, and the top three win tools or tuition money — with a matching gift to each winner’s school.'),
         ('Who runs it?', f'The independently owned and operated Great Clips salons of {REGION}. Local franchisees and their salon teams plan, staff and fund the entire event.'),
-        ('When and where is the 2027 competition?', f'{e(EV["headline_date"])}, at the {e(EV["venue"])}, {e(EV["venue_detail"])}. <a href="{EV["ics"]}" download>Add it to your calendar</a> and <a href="signup.html">join the interest list</a> for nomination details and the start time.'),
+        ('When and where is the 2027 competition?', f'{e(EV["headline_date"])}, at the {e(EV["venue"])}, {e(EV["venue_detail"])}. <a href="{EV["ics"]}" download>Add it to your calendar</a> and <a href="signup.html">sign up</a> to nominate students or join the interest list.'),
         ('How long does it last?', 'Plan on an afternoon. In 2026, check-in opened at noon, the competition started at 1:00 and winners were announced around 3:20.'),
         ('Can family and friends come watch?', 'Yes! Spectators are welcome — no sign-up needed. Light refreshments are provided, and there’s trivia with giveaways for the crowd while competitors cut. The cheering section is a big part of the fun.'),
     ]),
     ('Competing', [
         ('Who is eligible?', 'Only current cosmetology students — currently enrolled in a Northeast Ohio cosmetology program and nominated by an instructor at their school.'),
-        ('How do I enter?', 'Students can’t enter themselves — <b>all nominations must come from cosmetology school instructors</b>. Fill out the <a href="signup.html?role=student">student interest form</a> so we know you’re interested, then let your instructor know you want to compete. Instructors can sign up <a href="signup.html?role=instructor">here</a> to receive the nomination form.'),
+        ('How do I enter?', 'Students can’t enter themselves — <b>all nominations must come from cosmetology school instructors</b>. Fill out the <a href="signup.html?role=student">student interest form</a> so we know you’re interested, then let your instructor know you want to compete. Instructors can <a href="signup.html?role=instructor">nominate students here</a>.'),
         ('Does the student interest form enter me in the competition?', 'No. The student form only tells us you’re interested so we can keep you posted. To compete, you must be nominated by your cosmetology school instructor.'),
         ('How many students can each school send?', 'Each program may nominate up to two students.'),
         ('Does it cost anything to compete?', 'No — there is no entry fee.'),
@@ -461,7 +461,7 @@ FAQ = [
         ('How much has been awarded so far?', f'More than {money(AWARDED)} has gone to student winners and their schools across recent competitions — all funded by local Great Clips franchisees.'),
     ]),
     ('Schools & more', [
-        ('I’m an instructor. How do I get my program involved?', 'Sign up on the <a href="signup.html?role=instructor">interest form</a> and we’ll email you the nomination form as soon as nominations open. Nominations are accepted from instructors only.'),
+        ('I’m an instructor. How do I get my program involved?', 'Use the <a href="signup.html?role=instructor">instructor nomination form</a> to nominate up to two students from your program. Nominations are accepted from instructors only and close in mid-January (exact date TBA).'),
         ('Will there be photos and video?', 'Yes. The event is professionally photographed and filmed, and local media have covered past competitions. See the <a href="gallery.html">gallery</a> and <a href="news.html">news</a> pages.'),
         ('Does competing lead to a job at Great Clips?', 'There’s no obligation, but many franchisees are hiring and love meeting new talent. Explore openings at <a href="https://jobs.greatclips.com" target="_blank" rel="noopener">jobs.greatclips.com</a>.'),
     ]),
@@ -485,16 +485,16 @@ def build_faq():
 # ---------------------------------------------------------------- sign-up
 def build_signup():
     endpoint = S.get('form_endpoint', '')
-    roles = [('student', 'Student', 'I’m interested in competing'), ('instructor', 'Instructor / school', 'I’ll nominate my students')]
+    roles = [('student', 'Student', 'I’m interested in competing'), ('instructor', 'Instructor / school', 'I’m nominating my students')]
     role_html = ''.join(f'<label><input type="radio" name="role" value="{v}" required><span>{t}<small>{s}</small></span></label>' for v, t, s in roles)
     body = f'''
-<section class="page-hero">{TRI}<div class="wrap"><span class="eyebrow">Create the Cut 2027</span><h1>Join the interest list</h1>
-<p><b>Students:</b> this form lets us know you’re interested — it is not an entry. All competitors must be nominated by their cosmetology school instructor.<br><b>Instructors:</b> sign up to receive the nomination form and event details.</p></div></section>
+<section class="page-hero">{TRI}<div class="wrap"><span class="eyebrow">Create the Cut 2027</span><h1>Sign up</h1>
+<p><b>Instructors:</b> nominate up to two students from your program — this is your official nomination.<br><b>Students:</b> let us know you’re interested — this is not an entry. All competitors must be nominated by their cosmetology school instructor.</p></div></section>
 <section class="band-gray"><div class="wrap form-wrap">
 <form class="signup" data-endpoint="{e(endpoint)}">
   <fieldset><legend>I am a…</legend><div class="roles">{role_html}</div>
-    <p class="role-only role-note" data-roles="student">Submitting this form <b>does not enter you</b> in Create the Cut. It tells us you’re interested so we can keep you posted. To compete, ask your cosmetology instructor to nominate you once nominations open.</p>
-    <p class="role-only role-note" data-roles="instructor">We’ll email you the official nomination form as soon as nominations open. Only instructors can nominate students.</p>
+    <p class="role-only role-note" data-roles="student">Submitting this form <b>does not enter you</b> in Create the Cut. It tells us you’re interested. To compete, ask your cosmetology instructor to nominate you.</p>
+    <p class="role-only role-note" data-roles="instructor">This is your <b>official nomination</b>. Each program may nominate up to two students. Nominations close in mid-January (exact date TBA).</p>
   </fieldset>
   <fieldset><legend>About you</legend>
   <div class="fields">
@@ -506,9 +506,28 @@ def build_signup():
     <div class="field role-only" data-roles="student instructor"><label for="f-type">Program type</label>
       <select id="f-type" name="program_type"><option value="">Choose…</option><option>Cosmetology — high school</option><option>Cosmetology — adult education</option><option>Cosmetology — private beauty school</option><option>Other</option></select></div>
     <div class="field role-only" data-roles="student"><label for="f-grad">Expected graduation</label><input id="f-grad" name="expected_graduation" type="text" placeholder="e.g. May 2027"></div>
-    <div class="field role-only" data-roles="instructor"><label for="f-n">Students you may nominate</label><select id="f-n" name="students_to_nominate"><option value="">Choose…</option><option>1</option><option>2</option><option>Not sure yet</option></select></div>
     <div class="field role-only" data-roles="student"><label for="f-age">Will you be 18+ on event day?</label><select id="f-age" name="adult_on_event_day"><option value="">Choose…</option><option>Yes</option><option>No</option></select></div>
-    <div class="field role-only" data-roles="instructor student"><label for="f-instr">Instructor name <i>(optional)</i></label><input id="f-instr" name="instructor_name" type="text"></div>
+    <div class="field role-only" data-roles="student"><label for="f-instr">Instructor name <i>(optional)</i></label><input id="f-instr" name="instructor_name" type="text"></div>
+    <div class="field role-only" data-roles="student"><label for="f-instr-c">Instructor email or phone <i>(optional)</i></label><input id="f-instr-c" name="instructor_contact" type="text"></div>
+  </div></fieldset>
+  <fieldset class="role-only" data-roles="instructor"><legend>Student 1</legend>
+  <div class="fields">
+    <div class="field"><label for="s1-first">First name</label><input id="s1-first" name="student1_first" type="text" data-req="1"></div>
+    <div class="field"><label for="s1-last">Last name</label><input id="s1-last" name="student1_last" type="text" data-req="1"></div>
+    <div class="field"><label for="s1-email">Student email <i>(optional)</i></label><input id="s1-email" name="student1_email" type="email"></div>
+    <div class="field"><label for="s1-grad">Expected graduation</label><input id="s1-grad" name="student1_graduation" type="text" placeholder="e.g. May 2027"></div>
+    <div class="field"><label for="s1-age">18+ on event day?</label><select id="s1-age" name="student1_adult"><option value="">Choose…</option><option>Yes</option><option>No</option></select></div>
+  </div></fieldset>
+  <fieldset class="role-only" data-roles="instructor"><legend>Student 2 <i>(optional)</i></legend>
+  <div class="fields">
+    <div class="field"><label for="s2-first">First name</label><input id="s2-first" name="student2_first" type="text"></div>
+    <div class="field"><label for="s2-last">Last name</label><input id="s2-last" name="student2_last" type="text"></div>
+    <div class="field"><label for="s2-email">Student email <i>(optional)</i></label><input id="s2-email" name="student2_email" type="email"></div>
+    <div class="field"><label for="s2-grad">Expected graduation</label><input id="s2-grad" name="student2_graduation" type="text" placeholder="e.g. May 2027"></div>
+    <div class="field"><label for="s2-age">18+ on event day?</label><select id="s2-age" name="student2_adult"><option value="">Choose…</option><option>Yes</option><option>No</option></select></div>
+  </div></fieldset>
+  <fieldset><legend>A few more things</legend>
+  <div class="fields">
     <div class="field"><label for="f-city">City</label><input id="f-city" name="city" type="text" autocomplete="address-level2"></div>
     <div class="field full"><label for="f-heard">How did you hear about Create the Cut?</label>
       <select id="f-heard" name="heard_about"><option value="">Choose…</option><option>My instructor / school</option><option>A Great Clips salon</option><option>FOX 8 / news</option><option>Social media</option><option>I competed or attended before</option><option>Friend or family</option><option>Other</option></select></div>
@@ -516,7 +535,7 @@ def build_signup():
   </div></fieldset>
   <label class="check"><input type="checkbox" name="consent" value="yes" required><span>Yes, email me (and text me if I gave a phone number) about Create the Cut. I can opt out anytime.</span></label>
   <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-  <div style="margin-top:22px"><button class="btn btn-jade" type="submit">Submit my interest</button></div>
+  <div style="margin-top:22px"><button class="btn btn-jade" type="submit">Submit</button></div>
   <div class="form-msg" role="status" aria-live="polite"></div>
 </form>
 <aside class="aside-card">
@@ -527,7 +546,7 @@ def build_signup():
 </aside>
 </div></section>
 '''
-    page('signup.html', f'Sign Up | {SITE_NAME}', 'Join the Create the Cut 2027 interest list — for current cosmetology students and their instructors.', body)
+    page('signup.html', f'Sign Up | {SITE_NAME}', 'Instructors: nominate students for Create the Cut 2027. Students: join the interest list.', body)
 
 
 if __name__ == '__main__':

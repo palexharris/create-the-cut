@@ -69,7 +69,10 @@
       el.style.display = on ? 'block' : 'none';
       el.querySelectorAll('input,select').forEach(function (i) { if (i.dataset.req) i.required = on; });
     });
+    var btn = form.querySelector('button[type=submit]');
+    if (!btn.disabled) btn.textContent = btnLabel(r);
   }
+  function btnLabel(r) { return r === 'instructor' ? 'Submit nomination' : r === 'student' ? 'Submit my interest' : 'Submit'; }
   form.addEventListener('change', function (e) { if (e.target.name === 'role') syncRole(); });
   syncRole();
   var pre = new URLSearchParams(location.search).get('role');
@@ -96,14 +99,14 @@
         form.reset(); syncRole();
         msg.className = 'form-msg ok';
         msg.textContent = role === 'instructor'
-          ? 'Thanks! We’ll email you the nomination form and details as soon as nominations open.'
-          : 'Thanks — your interest is noted! Remember, this is not an entry: ask your cosmetology instructor to nominate you once nominations open.';
+          ? 'Thank you! Your nomination is in — check your email for a confirmation.'
+          : 'Thanks — your interest is noted! Remember, this is not an entry: ask your cosmetology instructor to nominate you.';
         msg.scrollIntoView({ block: 'center', behavior: 'smooth' });
       })
       .catch(function () {
         msg.className = 'form-msg err';
         msg.textContent = 'Something went wrong sending your info. Please check your connection and try again.';
       })
-      .finally(function () { b.disabled = false; b.textContent = 'Submit my interest'; });
+      .finally(function () { b.disabled = false; b.textContent = btnLabel((form.querySelector('input[name=role]:checked') || {}).value); });
   });
 })();
