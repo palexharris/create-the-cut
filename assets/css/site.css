@@ -251,6 +251,12 @@ legend { font-weight: 700; color: var(--dark); font-size: 1.05rem; margin-bottom
 @media (max-width: 600px) { .fields { grid-template-columns: 1fr; } }
 .field label { display: block; font-weight: 600; font-size: .92rem; margin-bottom: 6px; color: var(--dark); }
 .field label i { font-style: normal; color: var(--muted); font-weight: 400; }
+/* required-field asterisks: follow the live `required` state (role switch, Student 2 rule) */
+.field:has(:required) > label::after,
+fieldset:has(> .roles input:required) > legend::after,
+.check:has(input:required) > span::after { content: " *"; color: #c0392b; font-weight: 700; }
+.req-note { font-size: .85rem; color: var(--muted); margin: 0 0 14px; }
+.req-note b { color: #c0392b; }
 input[type=text], input[type=email], input[type=tel], input[type=number], select, textarea {
   width: 100%; font: inherit; font-size: 1rem; padding: 12px 14px; border: 1.5px solid #c9d3d0; border-radius: 10px; background: #fff; color: var(--ink);
 }

@@ -492,6 +492,7 @@ def build_signup():
 <p><b>Instructors:</b> nominate up to two students from your program — this is your official nomination.<br><b>Students:</b> let us know you’re interested — this is not an entry. All competitors must be nominated by their cosmetology school instructor.</p></div></section>
 <section class="band-gray"><div class="wrap form-wrap">
 <form class="signup" data-endpoint="{e(endpoint)}">
+  <p class="req-note"><b>*</b> Required</p>
   <fieldset><legend>I am a…</legend><div class="roles">{role_html}</div>
     <p class="role-only role-note" data-roles="student">Submitting this form <b>does not enter you</b> in Create the Cut. It tells us you’re interested. To compete, ask your cosmetology instructor to nominate you.</p>
     <p class="role-only role-note" data-roles="instructor">This is your <b>official nomination</b>. Each program may nominate up to two students. Nominations close in mid-January (exact date TBA).</p>
@@ -533,7 +534,7 @@ def build_signup():
       <select id="f-heard" name="heard_about"><option value="">Choose…</option><option>My instructor / school</option><option>A Great Clips salon</option><option>FOX 8 / news</option><option>Social media</option><option>I competed or attended before</option><option>Friend or family</option><option>Other</option></select></div>
     <div class="field full"><label for="f-notes">Anything else? <i>(optional)</i></label><textarea id="f-notes" name="notes" placeholder="Questions for the organizers, etc."></textarea></div>
   </div></fieldset>
-  <label class="check"><input type="checkbox" name="consent" value="yes" required><span>Yes, email me (and text me if I gave a phone number) about Create the Cut. I can opt out anytime.</span></label>
+  <label class="check"><input type="checkbox" name="consent" value="yes" required><span>Yes, you may contact me regarding my submission by email (or by text, if I gave a phone number).</span></label>
   <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
   <div style="margin-top:22px"><button class="btn btn-jade" type="submit">Submit</button></div>
   <div class="form-msg" role="status" aria-live="polite"></div>
