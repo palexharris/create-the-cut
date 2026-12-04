@@ -69,11 +69,20 @@
       el.style.display = on ? 'block' : 'none';
       el.querySelectorAll('input,select').forEach(function (i) { if (i.dataset.req) i.required = on; });
     });
+    syncS2();
     var btn = form.querySelector('button[type=submit]');
     if (!btn.disabled) btn.textContent = btnLabel(r);
   }
+  // Student 2 is optional, but once any of its fields is filled, name/graduation/18+ are required.
+  function syncS2() {
+    var isInstr = ((form.querySelector('input[name=role]:checked') || {}).value) === 'instructor';
+    var s2 = [].slice.call(form.querySelectorAll('[name^=student2_]'));
+    var used = isInstr && s2.some(function (i) { return i.value.trim(); });
+    s2.forEach(function (i) { if (i.name !== 'student2_email') i.required = used; });
+  }
+  form.addEventListener('input', function (e) { if (e.target.name && e.target.name.indexOf('student2_') === 0) syncS2(); });
   function btnLabel(r) { return r === 'instructor' ? 'Submit nomination' : r === 'student' ? 'Submit my interest' : 'Submit'; }
-  form.addEventListener('change', function (e) { if (e.target.name === 'role') syncRole(); });
+  form.addEventListener('change', function (e) { if (e.target.name === 'role') syncRole(); else if (e.target.name && e.target.name.indexOf('student2_') === 0) syncS2(); });
   syncRole();
   var pre = new URLSearchParams(location.search).get('role');
   if (pre) { var r = form.querySelector('input[name=role][value="' + pre + '"]'); if (r) { r.checked = true; syncRole(); } }

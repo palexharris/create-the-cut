@@ -504,9 +504,9 @@ def build_signup():
     <div class="field"><label for="f-phone">Mobile phone <i>(optional)</i></label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
     <div class="field full role-only" data-roles="student instructor"><label for="f-school">School / program name</label><input id="f-school" name="school" type="text" data-req="1" placeholder="e.g. Auburn Career Center"></div>
     <div class="field role-only" data-roles="student instructor"><label for="f-type">Program type</label>
-      <select id="f-type" name="program_type"><option value="">Choose…</option><option>Cosmetology — high school</option><option>Cosmetology — adult education</option><option>Cosmetology — private beauty school</option><option>Other</option></select></div>
-    <div class="field role-only" data-roles="student"><label for="f-grad">Expected graduation</label><input id="f-grad" name="expected_graduation" type="text" placeholder="e.g. May 2027"></div>
-    <div class="field role-only" data-roles="student"><label for="f-age">Will you be 18+ on event day?</label><select id="f-age" name="adult_on_event_day"><option value="">Choose…</option><option>Yes</option><option>No</option></select></div>
+      <select id="f-type" name="program_type" data-req="1"><option value="">Choose…</option><option>Cosmetology — high school</option><option>Cosmetology — adult education</option><option>Cosmetology — private beauty school</option><option>Other</option></select></div>
+    <div class="field role-only" data-roles="student"><label for="f-grad">Expected graduation</label><input id="f-grad" name="expected_graduation" type="text" data-req="1" placeholder="e.g. May 2027"></div>
+    <div class="field role-only" data-roles="student"><label for="f-age">Will you be 18+ on event day?</label><select id="f-age" name="adult_on_event_day" data-req="1"><option value="">Choose…</option><option>Yes</option><option>No</option></select></div>
     <div class="field role-only" data-roles="student"><label for="f-instr">Instructor name <i>(optional)</i></label><input id="f-instr" name="instructor_name" type="text"></div>
     <div class="field role-only" data-roles="student"><label for="f-instr-c">Instructor email or phone <i>(optional)</i></label><input id="f-instr-c" name="instructor_contact" type="text"></div>
   </div></fieldset>
@@ -515,8 +515,8 @@ def build_signup():
     <div class="field"><label for="s1-first">First name</label><input id="s1-first" name="student1_first" type="text" data-req="1"></div>
     <div class="field"><label for="s1-last">Last name</label><input id="s1-last" name="student1_last" type="text" data-req="1"></div>
     <div class="field"><label for="s1-email">Student email <i>(optional)</i></label><input id="s1-email" name="student1_email" type="email"></div>
-    <div class="field"><label for="s1-grad">Expected graduation</label><input id="s1-grad" name="student1_graduation" type="text" placeholder="e.g. May 2027"></div>
-    <div class="field"><label for="s1-age">18+ on event day?</label><select id="s1-age" name="student1_adult"><option value="">Choose…</option><option>Yes</option><option>No</option></select></div>
+    <div class="field"><label for="s1-grad">Expected graduation</label><input id="s1-grad" name="student1_graduation" type="text" data-req="1" placeholder="e.g. May 2027"></div>
+    <div class="field"><label for="s1-age">18+ on event day?</label><select id="s1-age" name="student1_adult" data-req="1"><option value="">Choose…</option><option>Yes</option><option>No</option></select></div>
   </div></fieldset>
   <fieldset class="role-only" data-roles="instructor"><legend>Student 2 <i>(optional)</i></legend>
   <div class="fields">
@@ -528,8 +528,8 @@ def build_signup():
   </div></fieldset>
   <fieldset><legend>A few more things</legend>
   <div class="fields">
-    <div class="field"><label for="f-city">City</label><input id="f-city" name="city" type="text" autocomplete="address-level2"></div>
-    <div class="field full"><label for="f-heard">How did you hear about Create the Cut?</label>
+    <div class="field"><label for="f-city">City</label><input id="f-city" name="city" type="text" autocomplete="address-level2" required></div>
+    <div class="field full"><label for="f-heard">How did you hear about Create the Cut? <i>(optional)</i></label>
       <select id="f-heard" name="heard_about"><option value="">Choose…</option><option>My instructor / school</option><option>A Great Clips salon</option><option>FOX 8 / news</option><option>Social media</option><option>I competed or attended before</option><option>Friend or family</option><option>Other</option></select></div>
     <div class="field full"><label for="f-notes">Anything else? <i>(optional)</i></label><textarea id="f-notes" name="notes" placeholder="Questions for the organizers, etc."></textarea></div>
   </div></fieldset>
