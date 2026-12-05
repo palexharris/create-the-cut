@@ -309,3 +309,27 @@ textarea { min-height: 96px; resize: vertical; }
 
 .winner.p4 .medal { background: var(--mint); }
 .returning .card b { color: var(--dark); }
+
+/* competition guide */
+.preview-bar { background: var(--marigold); color: #3a2a00; text-align: center; font-size: .9rem; padding: 10px 20px; }
+.ticks { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.ticks li { position: relative; padding-left: 26px; }
+.ticks li::before { content: ""; position: absolute; left: 4px; top: .45em; width: 10px; height: 6px; border-left: 2.5px solid var(--jade); border-bottom: 2.5px solid var(--jade); transform: rotate(-45deg); }
+.ticks.cols2 { grid-template-columns: 1fr 1fr; column-gap: 18px; }
+.ref-photo { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; }
+.ref-photo img { border-radius: 8px; cursor: zoom-in; width: 100%; }
+.ref-photo figcaption { font-size: .85rem; color: var(--muted); margin-top: 8px; text-align: center; }
+.scorecard { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin-top: 14px; }
+.scorecard table { width: 100%; border-collapse: collapse; }
+.scorecard th, .scorecard td { text-align: left; padding: 14px 18px; vertical-align: top; }
+.scorecard thead th { background: var(--dark); color: #fff; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; }
+.scorecard tbody tr:nth-child(even) { background: #f3f9f6; }
+.scorecard td b { display: block; color: var(--dark); }
+.scorecard td span { display: block; font-size: .9rem; color: var(--muted); margin-top: 3px; }
+.scorecard .pts { width: 90px; text-align: center; font-weight: 700; color: var(--jade-ink); font-size: 1.05rem; }
+.scorecard thead .pts { color: #fff; font-size: .8rem; }
+.scorecard tfoot td { border-top: 2px solid var(--line); font-weight: 800; color: var(--dark); }
+.scorecard .dl { margin: 0; padding: 12px 18px; border-top: 1px solid var(--line); font-size: .9rem; }
+.tips3 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 900px) { .tips3 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .tips3 { grid-template-columns: 1fr; } .ticks.cols2 { grid-template-columns: 1fr; } .scorecard th, .scorecard td { padding: 12px; } .scorecard .pts { width: 60px; } }

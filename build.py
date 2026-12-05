@@ -41,7 +41,7 @@ def lockup(cls=''):
             f'<span>Franchisees of {REGION}</span></a>')
 
 
-def page(fname, title, desc, body, hero_img=None):
+def page(fname, title, desc, body, hero_img=None, noindex=False):
     nav = ''.join(f'<a href="{h}"{" aria-current=page" if h == fname else ""}>{t}</a>' for h, t in NAV)
     endpoint_note = ''
     contact = S.get('contact_email')
@@ -53,7 +53,7 @@ def page(fname, title, desc, body, hero_img=None):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
-<meta property="og:title" content="{e(title)}">
+{'<meta name="robots" content="noindex, nofollow">' + chr(10) if noindex else ''}<meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:image" content="https://createthecutneo.com/assets/img/gallery/2025/ctc2025-01.jpg">
 <meta name="theme-color" content="#073b3a">
@@ -550,5 +550,111 @@ def build_signup():
     page('signup.html', f'Sign Up | {SITE_NAME}', 'Instructors: nominate students for Create the Cut 2027. Students: join the interest list.', body)
 
 
+# ---------------------------------------------------------------- competition guide (unlisted while preview)
+def build_competition():
+    C = S['competition']
+    r1, r2 = C['round1'], C['round2']
+
+    def scorecard(r, pdf, label):
+        rows = ''.join(f'<tr><td><b>{e(n)}</b><span>{e(d)}</span></td><td class="pts">{p}</td></tr>' for n, d, p in r['criteria'])
+        total = sum(p for _, _, p in r['criteria'])
+        return (f'<div class="scorecard"><table><thead><tr><th>Scoring area</th><th class="pts">Points</th></tr></thead>'
+                f'<tbody>{rows}</tbody><tfoot><tr><td>Total</td><td class="pts">{total}</td></tr></tfoot></table>'
+                f'<p class="dl"><a href="{pdf}" target="_blank" rel="noopener">Download the {label} judge scorecard (PDF)</a></p></div>')
+
+    vid = C.get('practice_video_url')
+    vid_li = (f'<li><a href="{e(vid)}" target="_blank" rel="noopener">Watch the practice video</a> for this haircut.</li>' if vid
+              else '<li>A practice video for this haircut will be shared with competitors. <span class="tag tba">Coming soon</span></li>')
+    preview = ('<div class="preview-bar"><b>Team preview</b> — this page is not linked from the site yet. '
+               'Please don’t share it outside the team.</div>') if C.get('preview') else ''
+    total = sum(p for _, _, p in r1['criteria']) + sum(p for _, _, p in r2['criteria'])
+    bring = ''.join(f'<li>{e(x)}</li>' for x in C['bring'])
+    provided = ''.join(f'<li>{e(x)}</li>' for x in C['provided'])
+    body = f'''{preview}
+<section class="page-hero">{TRI}<div class="wrap"><span class="eyebrow">Create the Cut 2027</span><h1>Competition guide</h1>
+<p>Two haircuts and one style, on the same mannequin, against the clock. Here’s exactly what competitors will be asked to do, how the judges score it, and what to bring.</p></div></section>
+
+<section><div class="wrap">
+  <div class="glance">
+    <div><small>Format</small><strong>2 haircuts, 1 style</strong><span>Both on the same mannequin, provided by Great Clips</span></div>
+    <div><small>Round 1 · {r1["minutes"]} minutes</small><strong>{e(r1["name"])}</strong><span>Replicate the reference cut and style</span></div>
+    <div><small>Round 2 · {r2["minutes"]} minutes</small><strong>{e(r2["name"])}</strong><span>Clippers on the back and sides, 1 inch or more on top</span></div>
+    <div><small>Scoring</small><strong>{total} points</strong><span>100 per haircut, combined for the final score</span></div>
+    <div><small>Tools</small><strong>Your choice</strong><span>Any cutting tool and any hot tool may be used</span></div>
+    <div><small>Clean-up</small><strong>Not on the clock</strong><span>You’ll get plenty of time to clean up</span></div>
+  </div>
+</div></section>
+
+<section class="band-gray" id="round-1"><div class="wrap">
+  <div class="split" style="align-items:start">
+    <div>
+      <span class="eyebrow" style="color:var(--jade)">Round 1 · {r1["minutes"]} minutes</span>
+      <h2>{e(r1["name"])}</h2>
+      <p>Create a concave layered haircut with a curtain fringe and face frame, then style it. <b>Styling is judged in this round</b> — do your best to replicate the reference cut and style.</p>
+      <ul class="ticks">
+        <li>You’ll have {r1["minutes"]} minutes to cut and style, using the tools of your choice.</li>
+        <li>Any cutting tool can be used. The practice video shows shears, but no points are deducted for using different cutting tools.</li>
+        <li>Any hot tool may be used to style the finished cut.</li>
+        <li>Reference photos of the finished style are shared for practice and will be visible on competition day.</li>
+        {vid_li}
+        <li>Judges score this round during a 15-minute window right after time is called.</li>
+      </ul>
+      <div class="callout" style="margin-top:20px"><b>Go easy on product.</b> Bring any products you like to finish this style — but you’ll cut Round 2 on the same mannequin, and sticky, product-heavy hair is hard to fade.</div>
+    </div>
+    <figure class="ref-photo">
+      <img src="assets/img/competition/layered-reference-sm.jpg" data-full="assets/img/competition/layered-reference.jpg" alt="Reference photos of the finished Round 1 layered haircut on a mannequin: front, three-quarter and both side views, showing a curtain fringe, face-framing layers and concave layers with flipped-out ends." loading="lazy">
+      <figcaption>Round 1 reference style — tap to enlarge · <a href="assets/docs/ctc-2027-layered-reference.pdf" target="_blank" rel="noopener">PDF</a></figcaption>
+    </figure>
+  </div>
+  <h3 style="margin-top:40px">How Round 1 is scored</h3>
+  {scorecard(r1, "assets/docs/ctc-2027-scorecard-1-layers.pdf", "Round 1")}
+</div></section>
+
+<section id="round-2"><div class="wrap">
+  <div class="split" style="align-items:start">
+    <div>
+      <span class="eyebrow" style="color:var(--jade)">Round 2 · {r2["minutes"]} minutes</span>
+      <h2>{e(r2["name"])}</h2>
+      <p>On the same mannequin, create the blended fade of your choice. There’s no reference photo for this round — pick the fade that best shows off your skills, and feel free to plan it ahead of time.</p>
+      <p><b>No styling is judged in Round 2.</b> The focus is on fading and blending.</p>
+    </div>
+    <div class="card">{icon("clippers")}<h3>Your fade must:</h3>
+      <ul class="ticks">
+        <li>Use <b>clippers on the back and sides</b> — any length or guard you choose</li>
+        <li>Leave <b>at least 1 inch</b> of hair on top of the head</li>
+        <li>Show <b>balance, proportion and form</b></li>
+        <li>Be <b>evenly blended</b> overall</li>
+      </ul></div>
+  </div>
+  <h3 style="margin-top:40px">How Round 2 is scored</h3>
+  {scorecard(r2, "assets/docs/ctc-2027-scorecard-2-fade.pdf", "Round 2")}
+  <p class="note">Final score = Round 1 (100) + Round 2 (100) = {total} points. The highest combined scores take 1st, 2nd and 3rd place.</p>
+</div></section>
+
+<section class="band-gray" id="what-to-bring"><div class="wrap grid g2">
+  <div class="card">{icon("shears")}<h3>What to bring</h3>
+    <ul class="ticks cols2">{bring}</ul></div>
+  <div class="card">{icon("checkmark")}<h3>What we provide</h3>
+    <ul class="ticks">{provided}</ul>
+    <p style="margin-top:14px;color:var(--muted);font-size:.92rem">Draping the mannequin is not required — no points are added or deducted either way.</p></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="section-head"><span class="eyebrow" style="color:var(--jade)">Good to know</span><h2>Competition-day tips</h2></div>
+  <div class="grid tips3">
+    <div class="card">{icon("spray_bottle")}<h3>Sanitation</h3><p>Sanitation isn’t judged, but please follow best practices at your station.</p></div>
+    <div class="card">{icon("time")}<h3>Timing</h3><p>Each haircut is {r1["minutes"]} minutes. Clean-up time isn’t counted against you — you’ll get plenty of time to clean up.</p></div>
+    <div class="card">{icon("hand_mirror")}<h3>Practice</h3><p>The judging scorecards, reference photos and practice video are all shared ahead of time, so you can practice exactly what’s judged.</p></div>
+    <div class="card">{icon("trophy")}<h3>Prizes</h3><p>1st, 2nd and 3rd place win prizes, and their schools receive matching gifts. <a href="event.html">See the prizes</a>.</p></div>
+    <div class="card">{icon("heart")}<h3>Bring your fans</h3><p>Family, friends and instructors are welcome to come watch and cheer you on.</p></div>
+    <div class="card">{icon("calendar")}<h3>Date &amp; place</h3><p>{e(EV["headline_date"])} at the {e(EV["venue"])}, Rocky River. <a href="event.html">Event details</a>.</p></div>
+  </div>
+</div></section>
+{cta_band()}
+'''
+    page('competition-guide.html', f'Competition Guide | {SITE_NAME}',
+         'Rounds, judging scorecards and tool list for Create the Cut 2027 competitors.', body, noindex=bool(C.get('preview')))
+
+
 if __name__ == '__main__':
-    build_home(); build_event(); build_past(); build_gallery(); build_news(); build_faq(); build_signup()
+    build_home(); build_event(); build_past(); build_gallery(); build_news(); build_faq(); build_signup(); build_competition()

@@ -511,5 +511,102 @@
         "blurb": "Fox 8 previews the 2025 competition at the Solon Community Center."
       }
     ]
+  },
+  "competition": {
+    "_help": "Competition guide page (competition-guide.html). 'preview': true keeps it unlisted (no nav link, noindex) with a team-preview banner. Set false and add it to NAV in build.py to launch.",
+    "preview": true,
+    "practice_video_url": "",
+    "round1": {
+      "name": "Concave layered haircut & style",
+      "minutes": 40,
+      "criteria": [
+        [
+          "Rounded one-length foundation",
+          "Creates a clean, rounded one-length base and removes at least one inch of length; maintains an intentional perimeter and balanced foundation.",
+          10
+        ],
+        [
+          "Curtain fringe guideline",
+          "Sets a clear center guideline with forward over-direction; uses controlled diagonal subsections and opposite-side over-direction; creates a short-to-long line with the shortest point at center and length toward the outside while preserving length.",
+          20
+        ],
+        [
+          "Opposite-side fringe and refinement",
+          "Repeats the technique consistently on the opposite side; refines and cleans the line without creating holes, weight imbalance, or an uneven transition.",
+          10
+        ],
+        [
+          "Face-frame connection",
+          "Over-directs remaining face-framing hair forward with low elevation; accurately connects point A to point B; retains length and creates a smooth transition into the curtain fringe.",
+          15
+        ],
+        [
+          "Opposite-side balance and symmetry",
+          "Mirrors the face-frame connection on the opposite side; maintains an even short-to-long progression and balanced appearance around the face.",
+          10
+        ],
+        [
+          "Concave layers above the occipital bone",
+          "Intentionally preserves length below the occipital bone; creates controlled concave layers above it with a short-to-long line around the head; maintains bottom weight and avoids a visible heavy shelf.",
+          20
+        ],
+        [
+          "Style and final result",
+          "Achieves seamless blending from point A to point B; is styled and looks like the provided reference photo/video.",
+          15
+        ]
+      ]
+    },
+    "round2": {
+      "name": "Blended fade of your choice",
+      "minutes": 40,
+      "criteria": [
+        [
+          "Blended fade design",
+          "Creates a blended fade haircut of the competitor's choosing; demonstrates a clear, intentional fade design and finish.",
+          20
+        ],
+        [
+          "Clipper technique",
+          "Uses clippers throughout the back and sides; any clipper length or guard selection is acceptable.",
+          20
+        ],
+        [
+          "Top length",
+          "Leaves at least one inch of hair on the top of the head.",
+          20
+        ],
+        [
+          "Balance, proportion and form",
+          "Demonstrates balance, proportion and form throughout the haircut; the shape is intentional and suits the overall design.",
+          20
+        ],
+        [
+          "Even blending",
+          "The overall haircut is evenly blended, with smooth transitions and no obvious weight lines or disconnected areas.",
+          20
+        ]
+      ]
+    },
+    "bring": [
+      "Shears",
+      "Thinning shears",
+      "Razor",
+      "Clippers",
+      "Guards & blades for clippers",
+      "Trimmers",
+      "Hair clips for sectioning",
+      "Hair products (cutting aids & styling products)",
+      "Blow dryer",
+      "Hot tools of your choice (flat iron & curling iron)",
+      "Sanitizer equipment",
+      "Hand sanitizer"
+    ],
+    "provided": [
+      "Mannequin head (the same one is used for both haircuts)",
+      "Tripod for the mannequin",
+      "Combs and brushes",
+      "Water bottles"
+    ]
   }
 }
