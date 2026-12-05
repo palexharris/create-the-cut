@@ -330,6 +330,10 @@ textarea { min-height: 96px; resize: vertical; }
 .scorecard thead .pts { color: #fff; font-size: .8rem; }
 .scorecard tfoot td { border-top: 2px solid var(--line); font-weight: 800; color: var(--dark); }
 .scorecard .dl { margin: 0; padding: 12px 18px; border-top: 1px solid var(--line); font-size: .9rem; }
+.practice { display: grid; grid-template-columns: 320px 1fr; gap: 36px; align-items: center; margin-top: 44px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; scroll-margin-top: 90px; }
+.practice video { width: 100%; aspect-ratio: 9 / 16; border-radius: 10px; background: #000; display: block; }
+.vid-credit { font-size: .85rem; color: var(--muted); margin: 0; }
+@media (max-width: 760px) { .practice { grid-template-columns: 1fr; } .practice video { max-width: 340px; margin: 0 auto; } }
 .tips3 { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 900px) { .tips3 { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 600px) { .tips3 { grid-template-columns: 1fr; } .ticks.cols2 { grid-template-columns: 1fr; } .scorecard th, .scorecard td { padding: 12px; } .scorecard .pts { width: 60px; } }

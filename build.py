@@ -562,9 +562,28 @@ def build_competition():
                 f'<tbody>{rows}</tbody><tfoot><tr><td>Total</td><td class="pts">{total}</td></tr></tfoot></table>'
                 f'<p class="dl"><a href="{pdf}" target="_blank" rel="noopener">Download the {label} judge scorecard (PDF)</a></p></div>')
 
-    vid = C.get('practice_video_url')
-    vid_li = (f'<li><a href="{e(vid)}" target="_blank" rel="noopener">Watch the practice video</a> for this haircut.</li>' if vid
-              else '<li>A practice video for this haircut will be shared with competitors. <span class="tag tba">Coming soon</span></li>')
+    vid, vfile = C.get('practice_video_url'), C.get('practice_video_file')
+    if vfile:
+        vid_li = '<li>Watch the <a href="#practice-video">practice video</a> below to see the cut step by step.</li>'
+    elif vid:
+        vid_li = f'<li><a href="{e(vid)}" target="_blank" rel="noopener">Watch the practice video</a> for this haircut.</li>'
+    else:
+        vid_li = '<li>A practice video for this haircut will be shared with competitors. <span class="tag tba">Coming soon</span></li>'
+    credit = C.get('practice_video_credit')
+    credit_html = ''
+    if credit:
+        cu = C.get('practice_video_credit_url')
+        credit_html = f'<p class="vid-credit">Video: <a href="{e(cu)}" target="_blank" rel="noopener">{e(credit)}</a></p>' if cu else f'<p class="vid-credit">Video: {e(credit)}</p>'
+    practice = (f'''<div class="practice" id="practice-video">
+    <video controls playsinline preload="none" poster="{e(C.get("practice_video_poster", ""))}"><source src="{e(vfile)}" type="video/mp4"></video>
+    <div>
+      <span class="eyebrow" style="color:var(--jade)">Practice video</span>
+      <h3>Watch the Round 1 cut, step by step</h3>
+      <p>This is the haircut you’ll be asked to create in Round 1. Watch how the one-length foundation, curtain fringe, face frame and concave layers come together, then practice on your own mannequin.</p>
+      <p>The video shows shears, but you can use any cutting tool. No points are deducted for different tools.</p>
+      {credit_html}
+    </div>
+  </div>''') if vfile else ''
     preview = ('<div class="preview-bar"><b>Team preview</b> — this page is not linked from the site yet. '
                'Please don’t share it outside the team.</div>') if C.get('preview') else ''
     total = sum(p for _, _, p in r1['criteria']) + sum(p for _, _, p in r2['criteria'])
@@ -606,6 +625,7 @@ def build_competition():
       <figcaption>Round 1 reference style — tap to enlarge · <a href="assets/docs/ctc-2027-layered-reference.pdf" target="_blank" rel="noopener">PDF</a></figcaption>
     </figure>
   </div>
+  {practice}
   <h3 style="margin-top:40px">How Round 1 is scored</h3>
   {scorecard(r1, "assets/docs/ctc-2027-scorecard-1-layers.pdf", "Round 1")}
 </div></section>

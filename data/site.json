@@ -516,6 +516,10 @@
     "_help": "Competition guide page (competition-guide.html). 'preview': true keeps it unlisted (no nav link, noindex) with a team-preview banner. Set false and add it to NAV in build.py to launch.",
     "preview": true,
     "practice_video_url": "",
+    "practice_video_file": "assets/video/ctc-2027-layered-practice.mp4",
+    "practice_video_poster": "assets/img/competition/layered-practice-poster.jpg",
+    "practice_video_credit": "@michaeltreyhair on TikTok",
+    "practice_video_credit_url": "https://www.tiktok.com/@michaeltreyhair",
     "round1": {
       "name": "Concave layered haircut & style",
       "minutes": 40,
